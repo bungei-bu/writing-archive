@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header><h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1></header>
+  <main>
+    <h2>{{ .Title }}</h2>
+    {{ .Content }}
+  </main>
+</body>
+</html>
