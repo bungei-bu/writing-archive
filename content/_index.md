@@ -11,4 +11,4 @@ title: "作品一覧"
 
 - [作品名](/works/example/)
 - [別の作品名](/works/another-example/)
-- [作品一覧を見る](works/)
+- [作品一覧を見る](works/index.html)
