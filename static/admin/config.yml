@@ -1,0 +1,31 @@
+backend:
+  name: turbo-github
+  turbo_site_id: "your-site-id"
+  branch: main
+
+collections:
+  - name: works
+    label: 作品
+    folder: content/works
+    path: "{{slug}}/index"
+    create: true
+    filter:
+      field: type
+      value: work
+    fields:
+      - label: 種別
+        name: type
+        widget: hidden
+        default: work
+      - label: 作品名
+        name: title
+        widget: string
+      - label: 作者名
+        name: author
+        widget: string
+      - label: 公開日
+        name: date
+        widget: datetime
+      - label: 本文
+        name: body
+        widget: markdown
