@@ -3,8 +3,8 @@ backend:
   turbo_site_id: "58fdda2a-dfd6-4583-b4d1-fc1c6feaeb32"
   branch: main
 
-  media_folder: "static/images/uploads"
-  public_folder: "/writing-archive/images/uploads"
+media_folder: "static/images/uploads"
+public_folder: "/writing-archive/images/uploads"
 
 collections:
   - name: works
