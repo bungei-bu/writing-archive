@@ -7,14 +7,15 @@ media_folder: "static/images/uploads"
 public_folder: "/writing-archive/images/uploads"
 
 collections:
-  - name: works
+    - name: works
     label: 作品
     folder: content/works
-    path: "{{slug}}/index"
     create: true
     filter:
       field: type
       value: work
+    slug: "{{url_slug}}"
+    path: "{{slug}}/index"
     fields:
       - label: 種別
         name: type
@@ -23,6 +24,10 @@ collections:
       - label: 作品名
         name: title
         widget: string
+      - label: URL用の英字ID
+        name: url_slug
+        widget: string
+        hint: "例: yuki-no-yoru。公開後は変更しないでください。"
       - label: 作者名
         name: author
         widget: string
