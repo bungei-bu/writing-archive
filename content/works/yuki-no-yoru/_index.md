@@ -1,7 +1,7 @@
 ---
 type: work
 title: まぼろし言葉辞典
-url_slug: yuki-no-yoru
+url_slug: maborosi-kotoba
 author: まぼろし言葉辞典編纂委員会
 date: 2026-12-10T18:26:00.000+09:00
 ---
