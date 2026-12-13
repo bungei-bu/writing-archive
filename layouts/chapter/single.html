@@ -3,23 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <title>{{ .Title }} | {{ .Parent.Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
 </head>
 <body>
-  <header><h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1></header>
-  <main>
-    <h2>{{ .Title }}</h2>
-    {{ .Content }}
+  <header>
+    <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+  </header>
+
+  <main class="chapter-page">
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+      <a href="{{ "/works/" | relURL }}">作品一覧</a>
+      <span aria-hidden="true">›</span>
+      <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+    </nav>
+
+    <header class="chapter-heading">
+      {{ with .Parent.Params.author }}
+      <p class="chapter-author">作者：{{ . }}</p>
+      {{ end }}
+      <p class="chapter-number">第{{ .Params.chapter_number }}話</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <article class="reader-text">
+      {{ .Content }}
+    </article>
 
     {{ $chapters := .Parent.RegularPages.ByParam "chapter_number" }}
-    <nav aria-label="各話の移動">
+    <nav class="chapter-navigation" aria-label="各話の移動">
       {{ with $chapters.Prev . }}
       <a href="{{ .RelPermalink }}">前の話：{{ .Title }}</a>
+      {{ else }}
+      <span></span>
       {{ end }}
-      <a href="{{ .Parent.RelPermalink }}">目次</a>
+
+      <a href="{{ $.Parent.RelPermalink }}">目次</a>
+
       {{ with $chapters.Next . }}
       <a href="{{ .RelPermalink }}">次の話：{{ .Title }}</a>
+      {{ else }}
+      <span></span>
       {{ end }}
     </nav>
   </main>
