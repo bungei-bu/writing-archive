@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header><h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1></header>
+  <main>
+    <h2>{{ .Title }}</h2>
+    {{ .Content }}
+
+    {{ $chapters := .Parent.RegularPages.ByParam "chapter_number" }}
+    <nav aria-label="各話の移動">
+      {{ with $chapters.Prev . }}
+      <a href="{{ .RelPermalink }}">前の話：{{ .Title }}</a>
+      {{ end }}
+      <a href="{{ .Parent.RelPermalink }}">目次</a>
+      {{ with $chapters.Next . }}
+      <a href="{{ .RelPermalink }}">次の話：{{ .Title }}</a>
+      {{ end }}
+    </nav>
+  </main>
+</body>
+</html>
