@@ -1,8 +1,9 @@
 ---
 type: chapter
-title: "第一話"
-work_slug: "chapter-test"
+work_slug: chapter-test
+chapter_slug: rensai-test
 chapter_number: 1
+title: 第一話　連載作テストNo.1
 ---
 
-テスト本文
+連載作品のテスト本文１
