@@ -35,6 +35,61 @@ main {
   text-orientation: mixed;
   line-height: 2;
   letter-spacing: 0.06em;
+  
+  .chapter-page {
+  width: min(64rem, calc(100vw - 2rem));
+  height: auto;
+  min-height: 0;
+  margin: 2rem auto;
+  padding: 0;
+  overflow: visible;
+  writing-mode: horizontal-tb;
+  background: transparent;
+  border: 0;
+}
+
+.reader-text {
+  width: min(48rem, calc(100vw - 2rem));
+  height: min(70vh, 42rem);
+  min-height: 20rem;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  overflow-x: auto;
+  background: #fffdf8;
+  border: 1px solid #e7e1d6;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  line-height: 2;
+  letter-spacing: .06em;
+}
+
+.chapter-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 52rem;
+  margin: 1.5rem auto;
+  writing-mode: horizontal-tb;
+}
+
+@media (max-width: 600px) {
+  .chapter-page {
+    width: calc(100vw - 1rem);
+    margin: 1rem auto;
+  }
+
+  .reader-text {
+    width: calc(100vw - 1rem);
+    height: 72vh;
+    min-height: 16rem;
+    padding: 1rem;
+    line-height: 1.85;
+  }
+
+  .chapter-navigation {
+    padding: 0 .5rem;
+  }
+}
 }
 
 main h2 {
