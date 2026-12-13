@@ -35,8 +35,33 @@ main {
   text-orientation: mixed;
   line-height: 2;
   letter-spacing: 0.06em;
-  
-  .chapter-page {
+
+ 
+main h2 {
+  margin-block-start: 0;
+  font-size: 1.2rem;
+}
+
+main p {
+  margin-block-start: 0;
+  margin-block-end: 1.5em;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 1rem;
+  }
+
+  main {
+    width: calc(100vw - 1rem);
+    height: 72vh;
+    margin: 1rem auto;
+    padding: 1rem;
+    line-height: 1.85;
+  }
+}
+
+.chapter-page {
   width: min(64rem, calc(100vw - 2rem));
   height: auto;
   min-height: 0;
@@ -88,30 +113,5 @@ main {
 
   .chapter-navigation {
     padding: 0 .5rem;
-  }
-}
-}
-
-main h2 {
-  margin-block-start: 0;
-  font-size: 1.2rem;
-}
-
-main p {
-  margin-block-start: 0;
-  margin-block-end: 1.5em;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 1rem;
-  }
-
-  main {
-    width: calc(100vw - 1rem);
-    height: 72vh;
-    margin: 1rem auto;
-    padding: 1rem;
-    line-height: 1.85;
   }
 }
