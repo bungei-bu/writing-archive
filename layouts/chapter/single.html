@@ -6,6 +6,7 @@
   <title>{{ .Title }} | {{ .Parent.Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
 </head>
+<script src="{{ "js/reader.js" | relURL }}" defer></script>
 <body>
   <header>
     <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
@@ -25,6 +26,12 @@
       <p class="chapter-number">第{{ .Params.chapter_number }}話</p>
       <h1>{{ .Title }}</h1>
     </header>
+
+<div class="reader-controls" role="group" aria-label="読書設定">
+  <button type="button" id="font-smaller">文字を小さく</button>
+  <button type="button" id="font-larger">文字を大きく</button>
+  <button type="button" id="theme-toggle">白背景にする</button>
+</div>
 
     <article class="reader-text">
       {{ .Content }}
