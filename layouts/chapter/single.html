@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }} | {{ .Parent.Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <script src="{{ "js/reader.js" | relURL }}" defer></script>
 </head>
-<script src="{{ "js/reader.js" | relURL }}" defer></script>
 <body>
   <header>
     <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
