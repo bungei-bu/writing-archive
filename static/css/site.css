@@ -31,7 +31,7 @@ main {
   background: #fffdf8;
   border: 1px solid #e7e1d6;
 
-  writing-mode: vertical-rl;
+  writing-mode: horizontal-tb;
   text-orientation: mixed;
   line-height: 2;
   letter-spacing: 0.06em;
