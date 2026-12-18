@@ -53,7 +53,7 @@ collections:
         widget: relation
         collection: works
         search_fields: [title]
-        value_field: "{{slug}}"
+        value_field: url_slug
         display_fields: [title]
       - label: 種別
         name: type
