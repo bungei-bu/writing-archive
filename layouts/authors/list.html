@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+  </header>
+
+  <main class="author-list-page">
+    <h2>作者一覧</h2>
+
+    {{ with site.GetPage "/works" }}
+      {{ range .Sections.GroupByParam "author" }}
+        {{ if .Key }}
+          <section class="author-group">
+            <h3>{{ .Key }}</h3>
+            <ul>
+              {{ range .Pages.ByTitle }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+              {{ end }}
+            </ul>
+          </section>
+        {{ end }}
+      {{ end }}
+    {{ else }}
+      <p>作品一覧を読み込めませんでした。</p>
+    {{ end }}
+
+    <p><a href="{{ "works/" | relURL }}">作品一覧へ戻る</a></p>
+  </main>
+</body>
+</html>
