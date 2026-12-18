@@ -12,7 +12,7 @@
     <h2>{{ .Title }}</h2>
     {{ .Content }}
     
-    {{ if eq .Type "work" }}
+    {{ if .Params.created_at }}
     {{ with .Params.created_at }}
       <p>制作日：{{ .Format "2006年1月2日" }}</p>
     {{ end }}
