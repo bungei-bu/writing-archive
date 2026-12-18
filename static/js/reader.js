@@ -1,55 +1,42 @@
 (() => {
   const reader = document.querySelector(".reader-text");
-  const smallerButton = document.querySelector("#font-smaller");
-  const largerButton = document.querySelector("#font-larger");
-  const themeButton = document.querySelector("#theme-toggle");
+  const sizeInput = document.querySelector("#font-size-input");
+  const themeSelect = document.querySelector("#theme-select");
 
-  if (!reader || !smallerButton || !largerButton || !themeButton) {
-    return;
+  if (!reader || !sizeInput || !themeSelect) return;
+
+  const minSize = 12;
+  const maxSize = 36;
+  const savedSize = Number(localStorage.getItem("readerFontSize"));
+  const savedTheme = localStorage.getItem("readerTheme");
+
+  function setFontSize(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return;
+
+    const size = Math.min(maxSize, Math.max(minSize, Math.round(number)));
+    sizeInput.value = String(size);
+    reader.style.fontSize = `${size}px`;
+    localStorage.setItem("readerFontSize", String(size));
   }
 
-  const minSize = 14;
-  const maxSize = 30;
-  const savedSize = localStorage.getItem("literary-archive-font-size");
-  let fontSize = savedSize ? Number(savedSize) : 18;
+  function setTheme(value) {
+    const theme = value === "dark" ? "dark" : "light";
 
-  if (!Number.isFinite(fontSize) || fontSize < minSize || fontSize > maxSize) {
-    fontSize = 18;
+    reader.classList.toggle("is-light", theme === "light");
+    reader.classList.toggle("is-dark", theme === "dark");
+    themeSelect.value = theme;
+    localStorage.setItem("readerTheme", theme);
   }
 
-  function applyFontSize() {
-    reader.style.fontSize = `${fontSize}px`;
-    localStorage.setItem("literary-archive-font-size", String(fontSize));
-  }
-
-  smallerButton.addEventListener("click", () => {
-    fontSize = Math.max(minSize, fontSize - 2);
-    applyFontSize();
+  sizeInput.addEventListener("change", () => {
+    setFontSize(sizeInput.value);
   });
 
-  largerButton.addEventListener("click", () => {
-    fontSize = Math.min(maxSize, fontSize + 2);
-    applyFontSize();
+  themeSelect.addEventListener("change", () => {
+    setTheme(themeSelect.value);
   });
 
-  const savedTheme = localStorage.getItem("literary-archive-theme");
-  reader.classList.toggle("is-white", savedTheme === "white");
-
-  function updateThemeButton() {
-    const isWhite = reader.classList.contains("is-white");
-    themeButton.textContent = isWhite ? "紙色に戻す" : "白背景にする";
-    themeButton.setAttribute("aria-pressed", String(isWhite));
-  }
-
-  themeButton.addEventListener("click", () => {
-    const isWhite = reader.classList.toggle("is-white");
-    localStorage.setItem(
-      "literary-archive-theme",
-      isWhite ? "white" : "paper"
-    );
-    updateThemeButton();
-  });
-
-  applyFontSize();
-  updateThemeButton();
+  setFontSize(savedSize || 18);
+  setTheme(savedTheme || "light");
 })();

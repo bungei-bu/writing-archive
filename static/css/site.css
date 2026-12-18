@@ -115,3 +115,83 @@ main p {
     padding: 0 .5rem;
   }
 }
+
+.reader-controls {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  margin: 1rem auto;
+  writing-mode: horizontal-tb;
+}
+
+.reader-controls button {
+  padding: .5rem .75rem;
+  color: #29261f;
+  background: #fffdf8;
+  border: 1px solid #c9c2b6;
+  border-radius: .25rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reader-text {
+  font-size: 18px;
+}
+
+.reader-text.is-white {
+  color: #29261f;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .reader-controls {
+    flex-wrap: wrap;
+    padding: 0 .5rem;
+  }
+
+  .reader-controls button {
+    padding: .6rem .7rem;
+  }
+}
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem auto;
+  writing-mode: horizontal-tb;
+}
+
+.reader-controls input,
+.reader-controls select {
+  min-height: 2.5rem;
+  padding: .4rem .6rem;
+  color: #29261f;
+  background: #fffdf8;
+  border: 1px solid #c9c2b6;
+  border-radius: .25rem;
+  font: inherit;
+}
+
+.reader-controls input[type="number"] {
+  width: 5rem;
+}
+
+.reader-text.is-light {
+  color: #29261f;
+  background: #fffdf8;
+}
+
+.reader-text.is-dark {
+  color: #f3f0e8;
+  background: #29261f;
+  border-color: #514b40;
+}
+
+@media (max-width: 600px) {
+  .reader-controls {
+    padding: 0 .5rem;
+  }
+}

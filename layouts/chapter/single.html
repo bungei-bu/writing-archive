@@ -28,9 +28,22 @@
     </header>
 
 <div class="reader-controls" role="group" aria-label="読書設定">
-  <button type="button" id="font-smaller">文字を小さく</button>
-  <button type="button" id="font-larger">文字を大きく</button>
-  <button type="button" id="theme-toggle">白背景にする</button>
+  <label for="font-size-input">文字サイズ</label>
+  <input
+    type="number"
+    id="font-size-input"
+    min="12"
+    max="36"
+    step="1"
+    value="18"
+  >
+  <span>px</span>
+
+  <label for="theme-select">配色</label>
+  <select id="theme-select">
+    <option value="light">ライト</option>
+    <option value="dark">ダーク</option>
+  </select>
 </div>
 
     <article class="reader-text">
