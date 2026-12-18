@@ -33,6 +33,11 @@ collections:
       - label: 作者名
         name: author
         widget: string
+      - label: 制作日
+        name: created_at
+        widget: datetime
+        default: "{{now}}"
+        date_format: "YYYY-MM-DD"
       - label: 紹介文
         name: body
         widget: markdown

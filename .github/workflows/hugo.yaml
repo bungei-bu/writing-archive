@@ -1,5 +1,7 @@
 name: Build and deploy Hugo site
 
+enableGitInfo: true
+
 on:
   push:
     branches:
