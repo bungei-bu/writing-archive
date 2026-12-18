@@ -1,7 +1,7 @@
 ---
 work_slug: test-on-17th
 type: chapter
-chapter_slug: cchapter-01
+chapter_slug: chapter-01
 chapter_number: 1
 title: 第一話　作り直し
 ---
