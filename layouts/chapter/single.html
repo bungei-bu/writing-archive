@@ -28,22 +28,34 @@
     </header>
 
 <div class="reader-controls" role="group" aria-label="読書設定">
-  <label for="font-size-input">文字サイズ</label>
-  <input
-    type="number"
-    id="font-size-input"
-    min="12"
-    max="36"
-    step="1"
-    value="18"
-  >
-  <span>px</span>
+  <section class="reader-shell" id="reader-shell">
+   <div class="reader-controls" role="group" aria-label="読書設定">
+     <label for="font-size-input">文字サイズ</label>
+     <input
+      type="number"
+      id="font-size-input"
+      min="12"
+      max="36"
+      step="1"
+      value="18"
+     >
+     <span>px</span>
 
-  <label for="theme-select">配色</label>
-  <select id="theme-select">
-    <option value="light">ライト</option>
-    <option value="dark">ダーク</option>
-  </select>
+     <label for="theme-select">配色</label>
+     <select id="theme-select">
+      <option value="light">ライト</option>
+      <option value="dark">ダーク</option>
+     </select>
+
+     <button type="button" id="page-prev">前のページ</button>
+     <button type="button" id="fullscreen-toggle">全画面で読む</button>
+     <button type="button" id="page-next">次のページ</button>
+    </div>
+
+   <article class="reader-text">
+    {{ .Content }}
+   </article>
+  </section>
 </div>
 
     <article class="reader-text">

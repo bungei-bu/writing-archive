@@ -195,3 +195,60 @@ main p {
     padding: 0 .5rem;
   }
 }
+
+.reader-shell {
+  width: 100%;
+}
+
+.reader-shell:fullscreen,
+.reader-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: #f3f0e8;
+}
+
+.reader-shell.reader-shell-dark:fullscreen,
+.reader-shell.reader-shell-dark.is-fullscreen {
+  background: #29261f;
+}
+
+.reader-shell:fullscreen .reader-text,
+.reader-shell.is-fullscreen .reader-text {
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: .5rem auto;
+}
+
+.reader-controls button {
+  padding: .5rem .75rem;
+  color: #29261f;
+  background: #fffdf8;
+  border: 1px solid #c9c2b6;
+  border-radius: .25rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .reader-shell:fullscreen,
+  .reader-shell.is-fullscreen {
+    padding: .5rem;
+  }
+
+  .reader-controls button {
+    padding: .6rem .7rem;
+  }
+}
