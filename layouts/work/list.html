@@ -11,6 +11,57 @@
   <main>
     <h2>{{ .Title }}</h2>
     {{ .Content }}
+    <!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+  </header>
+
+  <main>
+    <p><a href="{{ "works/" | relURL }}">作品一覧へ戻る</a></p>
+    <h2>{{ .Title }}</h2>
+
+    {{ with .Params.author }}
+      <p>作者：{{ . }}</p>
+    {{ end }}
+
+    {{ .Content }}
+
+    {{ with .Params.created_at }}
+      <p>制作日：{{ time.Format "2006年1月2日" . }}</p>
+    {{ end }}
+
+    {{ with .GitInfo }}
+      <p>最終編集日時：{{ .AuthorDate.Format "2006年1月2日 15:04" }}</p>
+
+      {{ $editorLines := findRE `(?m)^[ \t]*Co-authored-by:[ \t]*[^<\r\n]+` .Body 1 }}
+      {{ with $editorLines }}
+        <p>最終編集者：{{ index . 0 | replaceRE `(?m)^[ \t]*Co-authored-by:[ \t]*` "" | strings.TrimSpace }}</p>
+      {{ else }}
+        <p>最終編集者：{{ .AuthorName }}</p>
+      {{ end }}
+    {{ end }}
+
+    {{ $chapters := .RegularPages.ByParam "chapter_number" }}
+    {{ if gt (len $chapters) 0 }}
+      <h3>目次</h3>
+      <ol>
+        {{ range $chapters }}
+          <li><a href="{{ .RelPermalink }}">第{{ .Params.chapter_number }}話：{{ .Title }}</a></li>
+        {{ end }}
+      </ol>
+    {{ end }}
+  </main>
+</body>
+</html>
+
     <h3>目次</h3>
 <ol>
   {{ range .RegularPages.ByParam "chapter_number" }}

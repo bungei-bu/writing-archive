@@ -10,25 +10,7 @@
   <header><h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1></header>
   <main>
     <h2>{{ .Title }}</h2>
-    {{ .Content }}
-    
-    {{ if .Params.created_at }}
-  {{ with .Params.created_at }}
-    <p>制作日：{{ . | time.Format "2006年1月2日" }}</p>
-  {{ end }}
-
-  {{ with .GitInfo }}
-    <p>最終編集日時：{{ .AuthorDate.Format "2006年1月2日 15:04" }}</p>
-
-    {{ $editorLines := findRE `(?m)^[ \t]*Co-authored-by:[ \t]*[^<\r\n]+` .Body 1 }}
-    {{ with $editorLines }}
-      <p>最終編集者：{{ index . 0 | replaceRE `(?m)^[ \t]*Co-authored-by:[ \t]*` "" | strings.TrimSpace }}</p>
-    {{ else }}
-      <p>最終編集者：{{ .AuthorName }}</p>
-    {{ end }}
-  {{ end }}
-{{ end }}
-    
+    {{ .Content }}  
     <ul>
       {{ range .Sections.ByTitle }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
