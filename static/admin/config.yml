@@ -7,7 +7,7 @@ media_folder: "static/images/uploads"
 public_folder: "/writing-archive/images/uploads"
 
 collections:
-  - name: works
+   - name: works
     label: 作品
     folder: content/works
     create: true
@@ -42,7 +42,7 @@ collections:
         name: body
         widget: markdown
 
-     - name: chapters
+  - name: chapters
     label: 各話
     folder: content/works
     create: true
@@ -80,7 +80,7 @@ collections:
       - label: 本文
         name: body
         widget: markdown
-         - name: authors
+  - name: authors
     label: 作者
     folder: content/authors
     create: true
