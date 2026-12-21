@@ -58,10 +58,6 @@
   </section>
 </div>
 
-    <article class="reader-text">
-      {{ .Content }}
-    </article>
-
     {{ $chapters := .Parent.RegularPages.ByParam "chapter_number" }}
     <nav class="chapter-navigation" aria-label="各話の移動">
       {{ with $chapters.Prev . }}
