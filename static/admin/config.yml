@@ -42,7 +42,7 @@ collections:
         name: body
         widget: markdown
 
-  - name: chapters
+   - name: chapters
     label: 各話
     folder: content/works
     create: true
@@ -53,34 +53,34 @@ collections:
     path: "{{work_slug}}/{{slug}}"
     slug_collision: reject
     fields:
-      - label: 作品
-        name: work_slug
-        widget: relation
-        collection: works
-        search_fields: [title]
-        value_field: url_slug
-        display_fields: [title]
-      - label: 種別
-        name: type
-        widget: hidden
-        default: chapter
-      - label: 話のURL用ID
-        name: chapter_slug
-        widget: string
-        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
-        hint: "例: chapter-01。公開後は変更しないでください。"
-      - label: 話数
-        name: chapter_number
-        widget: number
-        value_type: int
-        min: 1
-      - label: 話のタイトル
-        name: title
-        widget: string
-      - label: 本文
-        name: body
-        widget: markdown
-    - name: authors
+         - label: 作品
+           name: work_slug
+           widget: relation
+           collection: works
+           search_fields: [title]
+           value_field: url_slug
+           display_fields: [title]
+         - label: 種別
+           name: type
+           widget: hidden
+           default: chapter
+         - label: 話のURL用ID
+           name: chapter_slug
+           widget: string
+           pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
+           hint: "例: chapter-01。公開後は変更しないでください。"
+         - label: 話数
+           name: chapter_number
+           widget: number
+           value_type: int
+           min: 1
+         - label: 話のタイトル
+           name: title
+           widget: string
+         - label: 本文
+           name: body
+           widget: markdown
+         - name: authors
     label: 作者
     folder: content/authors
     create: true
