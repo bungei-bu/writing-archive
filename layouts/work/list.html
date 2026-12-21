@@ -52,12 +52,16 @@
     {{ $chapters := .RegularPages.ByParam "chapter_number" }}
     {{ if gt (len $chapters) 0 }}
       <h3>目次</h3>
-      <ol>
-        {{ range $chapters }}
-          <li><a href="{{ .RelPermalink }}">第{{ .Params.chapter_number }}話：{{ .Title }}</a></li>
-        {{ end }}
-      </ol>
-    {{ end }}
+<ol>
+  {{ range $chapters }}
+    <li>
+      <a href="{{ .RelPermalink }}" target="_blank" rel="noopener noreferrer">
+        第{{ .Params.chapter_number }}話：{{ .Title }}
+      </a>
+    </li>
+  {{ end }}
+</ol>
+{{ end }}
   </main>
 </body>
 </html>
