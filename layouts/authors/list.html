@@ -12,17 +12,14 @@
   </header>
 
   <main class="author-list-page">
-    <h2>作者一覧</h2>
-    <ul>
-      {{ range .Sections.ByTitle }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-      {{ end }}
-    </ul>
-    {{ else }}
-      <p>作品一覧を読み込めませんでした。</p>
+   <h2>作者一覧</h2>
+   <ul>
+    {{ range .Sections.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{ end }}
+   </ul>
 
-    <p><a href="{{ "works/" | relURL }}">作品一覧へ戻る</a></p>
-  </main>
+   <p><a href="{{ "works/" | relURL }}">作品一覧へ戻る</a></p>
+ </main>
 </body>
 </html>
