@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+  </header>
+
+  <main>
+    <p><a href="{{ "authors/" | relURL }}">作者一覧へ戻る</a></p>
+    <h2>{{ .Title }}</h2>
+
+    {{ with .Params.activity_period }}
+      <p>活動時期：{{ . }}</p>
+    {{ end }}
+
+    {{ with .Params.message }}
+      <p>ひとこと：{{ . }}</p>
+    {{ end }}
+
+    <h3>作品</h3>
+    {{ $authorName := .Title }}
+    {{ with site.GetPage "/works" }}
+      {{ $matchingWorks := where .Sections "Params.author" $authorName }}
+      {{ if gt (len $matchingWorks) 0 }}
+        <ul>
+          {{ range $matchingWorks.ByTitle }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        <p>掲載作品はありません。</p>
+      {{ end }}
+    {{ end }}
+  </main>
+</body>
+</html>

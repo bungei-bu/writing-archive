@@ -13,20 +13,11 @@
 
   <main class="author-list-page">
     <h2>作者一覧</h2>
-
-    {{ with site.GetPage "/works" }}
-      {{ range .Sections.GroupByParam "author" }}
-        {{ if .Key }}
-          <section class="author-group">
-            <h3>{{ .Key }}</h3>
-            <ul>
-              {{ range .Pages.ByTitle }}
-                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-              {{ end }}
-            </ul>
-          </section>
-        {{ end }}
+    <ul>
+      {{ range .Sections.ByTitle }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{ end }}
+    </ul>
     {{ else }}
       <p>作品一覧を読み込めませんでした。</p>
     {{ end }}

@@ -80,3 +80,33 @@ collections:
       - label: 本文
         name: body
         widget: markdown
+    - name: authors
+    label: 作者
+    folder: content/authors
+    create: true
+    filter:
+      field: type
+      value: author
+    slug: "{{url_slug}}"
+    path: "{{slug}}/_index"
+    slug_collision: reject
+    fields:
+      - label: 種別
+        name: type
+        widget: hidden
+        default: author
+      - label: 作者名
+        name: title
+        widget: string
+      - label: URL用ID
+        name: url_slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
+        hint: "例: hana-yamada。公開後は変更しないでください。"
+      - label: 活動時期
+        name: activity_period
+        widget: string
+        hint: "例: 2024年度〜現在"
+      - label: ひとこと
+        name: message
+        widget: text      
