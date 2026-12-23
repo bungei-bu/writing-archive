@@ -55,6 +55,9 @@ collections:
     slug: "{{chapter_slug}}"
     path: "{{work_slug}}/{{slug}}"
     slug_collision: reject
+    view_groups:
+       - label: 作品タイトル
+         field: work_title
     fields:
       - label: 作品（保存先用）
         name: work_slug
