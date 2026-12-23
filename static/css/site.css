@@ -252,3 +252,24 @@ main p {
     padding: .6rem .7rem;
   }
 }
+
+.works-search {
+  writing-mode: horizontal-tb;
+  width: min(48rem, calc(100vw - 2rem));
+  margin: 1rem auto;
+}
+
+.works-search label,
+.works-search input,
+.works-search p,
+.works-search ul {
+  writing-mode: horizontal-tb;
+}
+
+.works-search input {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .6rem;
+  font: inherit;
+}

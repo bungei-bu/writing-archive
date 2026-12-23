@@ -61,15 +61,16 @@
 
     status.textContent = query ? `${visibleCount}作品が見つかりました` : "";
   });
-</script>
- <label for="work-search">作品名を検索</label>
- <input
-   id="work-search"
-   type="search"
-   placeholder="作品名を入力"
-   autocomplete="off"
- >
- <p id="work-search-status" aria-live="polite"></p>
- <ul id="work-search-results"></ul>
+ <div class="works-search">
+   <label for="work-search">作品名を検索</label>
+   <input
+     id="work-search"
+     type="search"
+     placeholder="作品名を入力"
+     autocomplete="off"
+   >
+   <p id="work-search-status" aria-live="polite"></p>
+   <ul id="work-search-results"></ul>
+ </div>
 </body>
 </html>
