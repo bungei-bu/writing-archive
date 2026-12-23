@@ -25,27 +25,51 @@
       {{ end }}
     </ul>
   </main>
- <script>
+<script>
   const searchInput = document.querySelector("#work-search");
-  const workItems = [...document.querySelectorAll(".work-item")];
+  const workItems = document.querySelectorAll(".work-item");
   const status = document.querySelector("#work-search-status");
+  const results = document.querySelector("#work-search-results");
 
   searchInput.addEventListener("input", () => {
     const query = searchInput.value.trim().toLocaleLowerCase("ja");
     let visibleCount = 0;
 
-    for (const item of workItems) {
-      const title = item.textContent.toLocaleLowerCase("ja");
-      const matches = title.includes(query);
+    results.replaceChildren();
+
+    workItems.forEach((item) => {
+      const link = item.querySelector("a");
+      if (!link) return;
+
+      const matches = link.textContent
+        .trim()
+        .toLocaleLowerCase("ja")
+        .includes(query);
 
       item.hidden = !matches;
-      if (matches) visibleCount++;
-    }
 
-    status.textContent = query
-      ? `${visibleCount}作品が見つかりました`
-      : "";
+      if (matches) {
+        visibleCount++;
+        if (query) {
+          const resultItem = document.createElement("li");
+          const resultLink = link.cloneNode(true);
+          resultItem.appendChild(resultLink);
+          results.appendChild(resultItem);
+        }
+      }
+    });
+
+    status.textContent = query ? `${visibleCount}作品が見つかりました` : "";
   });
- </script>
+</script>
+ <label for="work-search">作品名を検索</label>
+ <input
+   id="work-search"
+   type="search"
+   placeholder="作品名を入力"
+   autocomplete="off"
+ >
+ <p id="work-search-status" aria-live="polite"></p>
+ <ul id="work-search-results"></ul>
 </body>
 </html>
