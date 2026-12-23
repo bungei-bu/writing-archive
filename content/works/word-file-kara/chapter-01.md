@@ -1,5 +1,6 @@
 ---
 work_slug: word-file-kara
+work_title: Wordファイルの機能引き継ぎ試験
 type: chapter
 chapter_slug: chapter-01
 chapter_number: 1
