@@ -11,11 +11,41 @@
   <main>
     <h2>{{ .Title }}</h2>
     {{ .Content }}  
+<label for="work-search">作品名を検索</label>
+<input
+  id="work-search"
+  type="search"
+  placeholder="作品名を入力"
+  autocomplete="off"
+>
+<p id="work-search-status" aria-live="polite"></p>
     <ul>
       {{ range .Sections.ByTitle }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{ end }}
     </ul>
   </main>
+ <script>
+  const searchInput = document.querySelector("#work-search");
+  const workItems = [...document.querySelectorAll(".work-item")];
+  const status = document.querySelector("#work-search-status");
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLocaleLowerCase("ja");
+    let visibleCount = 0;
+
+    for (const item of workItems) {
+      const title = item.textContent.toLocaleLowerCase("ja");
+      const matches = title.includes(query);
+
+      item.hidden = !matches;
+      if (matches) visibleCount++;
+    }
+
+    status.textContent = query
+      ? `${visibleCount}作品が見つかりました`
+      : "";
+  });
+ </script>
 </body>
 </html>
