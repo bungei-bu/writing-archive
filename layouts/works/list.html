@@ -19,7 +19,7 @@
   autocomplete="off"
 >
 <p id="work-search-status" aria-live="polite"></p>
-    <ul>
+    <ul class="work-item">
       {{ range .Sections.ByTitle }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{ end }}
