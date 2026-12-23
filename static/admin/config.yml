@@ -17,6 +17,9 @@ collections:
     slug: "{{url_slug}}"
     path: "{{slug}}/_index"
     slug_collision: reject
+    view_groups:
+      - label: 作品タイトル
+        field: work_title
     fields:
       - label: 種別
         name: type
@@ -53,13 +56,22 @@ collections:
     path: "{{work_slug}}/{{slug}}"
     slug_collision: reject
     fields:
-      - label: 作品
+      - label: 作品（保存先用）
         name: work_slug
         widget: relation
         collection: works
         search_fields: [title]
         value_field: url_slug
         display_fields: [title]
+
+      - label: 作品（一覧整理用）
+        name: work_title
+        widget: relation
+        collection: works
+        search_fields: [title]
+        value_field: title
+        display_fields: [title]
+
       - label: 種別
         name: type
         widget: hidden
