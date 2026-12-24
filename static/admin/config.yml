@@ -92,6 +92,21 @@ collections:
       - label: 話のタイトル
         name: title
         widget: string
+      - label: 表示区分
+        name: intro_type
+        widget: select
+        options:
+      - label: 新連載
+        value: new_series
+      - label: あらすじ
+        value: synopsis
+        default: synopsis
+
+      - label: あらすじ
+        name: synopsis
+        widget: text
+        required: false
+        hint: "「表示区分」であらすじを選んだ場合に記入します。"
       - label: 本文
         name: body
         widget: markdown
