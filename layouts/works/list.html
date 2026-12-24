@@ -12,13 +12,6 @@
     <h2>{{ .Title }}</h2>
     {{ .Content }}
 
-       <p>テンプレート確認</p>
-     {{ with .Params.tags }}
-       <p>タグ確認：{{ delimit . " / " }}</p>
-     {{ else }}
-       <p>このページではタグを読み取れていません</p>
-    {{ end }}
-
   <div class="works-search">
     <label for="work-search">作品名を検索</label>
     <input
