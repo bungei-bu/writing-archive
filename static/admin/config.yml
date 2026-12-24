@@ -41,6 +41,14 @@ collections:
         widget: datetime
         default: "{{now}}"
         date_format: "YYYY-MM-DD"
+      - label: タグ
+        name: tags
+        widget: list
+        label_singular: タグを追加
+        field:
+          label: タグ
+          name: tag
+          widget: string
       - label: 紹介文
         name: body
         widget: markdown
