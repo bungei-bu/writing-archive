@@ -10,14 +10,16 @@
   <header><h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1></header>
   <main>
     <h2>{{ .Title }}</h2>
-    {{ .Content }}  
-
+    {{ .Content }} 
+     
+    {{ if eq .Type "work" }}
     {{ with .GetTerms "tags" }}
       <div class="work-tags" aria-label="作品タグ">
         {{ range . }}
           <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
         {{ end }}
       </div>
+       <!-- 制作日・編集日時など、既存の作品情報をここに残す -->
     {{ end }}
 
   <div class="works-search">
