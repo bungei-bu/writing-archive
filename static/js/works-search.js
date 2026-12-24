@@ -21,16 +21,15 @@
         .toLocaleLowerCase("ja")
         .includes(query);
 
-      item.hidden = query !== "";
+      // 検索中は元の一覧を隠し、空欄なら元に戻す
+      item.style.display = query ? "none" : "";
 
-      if (matches) {
+      if (query && matches) {
         visibleCount++;
 
-        if (query) {
-          const resultItem = document.createElement("li");
-          resultItem.appendChild(link.cloneNode(true));
-          results.appendChild(resultItem);
-        }
+        const resultItem = document.createElement("li");
+        resultItem.appendChild(link.cloneNode(true));
+        results.appendChild(resultItem);
       }
     });
 
