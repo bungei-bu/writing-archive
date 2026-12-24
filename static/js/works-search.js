@@ -21,7 +21,7 @@
         .toLocaleLowerCase("ja")
         .includes(query);
 
-      item.hidden = !matches;
+      item.hidden = query !== "";
 
       if (matches) {
         visibleCount++;
