@@ -100,7 +100,7 @@ collections:
             value: new_series
           - label: あらすじ
             value: synopsis
-       default: synopsis
+        default: synopsis
       - label: あらすじ
         name: synopsis
         widget: text
