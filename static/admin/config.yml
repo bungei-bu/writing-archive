@@ -96,12 +96,11 @@ collections:
         name: intro_type
         widget: select
         options:
-      - label: 新連載
-        value: new_series
-      - label: あらすじ
-        value: synopsis
-        default: synopsis
-
+          - label: 新連載
+            value: new_series
+          - label: あらすじ
+            value: synopsis
+       default: synopsis
       - label: あらすじ
         name: synopsis
         widget: text
