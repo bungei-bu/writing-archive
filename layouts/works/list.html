@@ -13,13 +13,10 @@
     {{ .Content }} 
      
     {{ if eq .Type "work" }}
-    {{ with .GetTerms "tags" }}
-      <div class="work-tags" aria-label="作品タグ">
-        {{ range . }}
-          <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
-        {{ end }}
-      </div>
-       <!-- 制作日・編集日時など、既存の作品情報をここに残す -->
+    {{ with .Params.tags }}
+      <p>タグ確認：{{ delimit . " / " }}</p>
+    {{ else }}
+     <p>このページではタグを読み取れていません</p>
     {{ end }}
     {{ end }}
 
