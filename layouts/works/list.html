@@ -22,11 +22,19 @@
     >
     <p id="work-search-status" aria-live="polite"></p>
     <ul id="work-search-results"></ul>
+
+    <label for="tag-search">タグで検索</label>
+    <input
+      id="tag-search"
+      type="search"
+      placeholder="タグ名を入力"
+      autocomplete="off"
+  >
   </div>
 
   <ul>
     {{ range .Sections.ByTitle }}
-    <li class="work-item">
+    <li class="work-item" data-tags="{{ delimit .Params.tags "||" }}">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </li>
     {{ end }}
