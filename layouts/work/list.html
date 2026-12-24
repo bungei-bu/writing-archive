@@ -34,6 +34,14 @@
 
     {{ .Content }}
 
+    {{ with .GetTerms "tags" }}
+      <div class="work-tags">
+       {{ range . }}
+         <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+       {{ end }}
+      </div>
+    {{ end }}
+
     {{ with .Params.created_at }}
       <p>制作日：{{ time.Format "2006年1月2日" . }}</p>
     {{ end }}
@@ -62,17 +70,6 @@
   {{ end }}
 </ol>
 {{ end }}
-  </main>
-</body>
-</html>
-
-    <h3>目次</h3>
-<ol>
-  {{ range .RegularPages.ByParam "chapter_number" }}
-  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-  {{ end }}
-</ol>
-<p><a href="{{ "/works/" | relURL }}">作品一覧へ戻る</a></p>
   </main>
 </body>
 </html>
