@@ -61,7 +61,7 @@
     {{ $chapters := .Parent.RegularPages.ByParam "chapter_number" }}
     <nav class="chapter-navigation" aria-label="各話の移動">
       {{ with $chapters.Prev . }}
-      <a href="{{ .RelPermalink }}">前の話：{{ .Title }}</a>
+      <a href="{{ .RelPermalink }}">次の話：{{ .Title }}</a>
       {{ else }}
       <span></span>
       {{ end }}
@@ -69,7 +69,7 @@
       <a href="{{ $.Parent.RelPermalink }}">目次</a>
 
       {{ with $chapters.Next . }}
-      <a href="{{ .RelPermalink }}">次の話：{{ .Title }}</a>
+      <a href="{{ .RelPermalink }}">前の話：{{ .Title }}</a>
       {{ else }}
       <span></span>
       {{ end }}
