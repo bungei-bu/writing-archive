@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タグ「{{ .Title }}」の作品 | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+  </header>
+
+  <main class="taxonomy-page">
+    <h2>タグ「{{ .Title }}」の作品</h2>
+    <ul>
+      {{ range .Pages.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{ else }}
+      <li>このタグの作品はありません。</li>
+      {{ end }}
+    </ul>
+    <p><a href="{{ "tags/" | relURL }}">タグ一覧へ戻る</a></p>
+  </main>
+</body>
+</html>

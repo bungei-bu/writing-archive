@@ -12,6 +12,14 @@
     <h2>{{ .Title }}</h2>
     {{ .Content }}  
 
+    {{ with .GetTerms "tags" }}
+      <div class="work-tags" aria-label="作品タグ">
+        {{ range . }}
+          <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+
   <div class="works-search">
     <label for="work-search">作品名を検索</label>
     <input
