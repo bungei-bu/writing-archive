@@ -8,8 +8,8 @@
     const query = input.value.trim().toLocaleLowerCase("ja");
 
     items.forEach((item) => {
-      const text = item.textContent.toLocaleLowerCase("ja");
-      item.style.display = text.includes(query) ? "" : "none";
+      const tagName = item.textContent.trim().toLocaleLowerCase("ja");
+      item.style.display = tagName.includes(query) ? "" : "none";
     });
   });
 })();

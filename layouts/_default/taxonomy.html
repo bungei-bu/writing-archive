@@ -15,16 +15,13 @@
     <h2>タグ一覧</h2>
 
     <label for="tag-search">タグを検索</label>
-    <input id="tag-search" type="search" placeholder="タグ名を入力" autocomplete="off">
+    <input id="tag-search" type="search" placeholder="タグ名を入力">
 
     <ul>
       {{ range .Data.Terms.Alphabetical }}
-      <li class="tag-item">
+       <li class="tag-item">
         <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
-        （{{ .Count }}作品）
-      </li>
-      {{ else }}
-      <li>タグはまだありません。</li>
+       </li>
       {{ end }}
     </ul>
   </main>
