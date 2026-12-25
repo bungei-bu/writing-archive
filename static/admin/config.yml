@@ -61,6 +61,10 @@ collections:
       - label: 紹介文
         name: body
         widget: markdown
+      - label: 表紙画像
+        name: cover_image
+        widget: image
+        required: false
 
   - name: chapters
     label: 各話
@@ -123,9 +127,14 @@ collections:
         widget: text
         required: false
         hint: "「表示区分」であらすじを選んだ場合に記入します。"
+      - label: 挿絵
+        name: chapter_image
+        widget: image
+        required: false
       - label: 本文
         name: body
         widget: markdown
+      
 
   - name: authors
     label: 作者
@@ -157,6 +166,10 @@ collections:
       - label: ひとこと
         name: message
         widget: text
+      - label: プロフィール画像
+        name: profile_image
+        widget: image
+        required: false
 
   - name: announcements
     label: お知らせ
@@ -182,3 +195,12 @@ collections:
       - label: 本文
         name: body
         widget: markdown
+      - label: 添付画像
+        name: news_image
+        widget: image
+        required: false
+      - label: 添付PDF
+        name: pdf_file
+        widget: file
+        required: false
+        hint: "PDFファイルを選択してください。"

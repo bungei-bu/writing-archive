@@ -276,14 +276,29 @@ main p {
   font: inherit;
 }
 
-main:not(.chapter-page) {
-  height: auto !important;
-  min-height: 0 !important;
-  overflow: visible !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  writing-mode: horizontal-tb !important;
+main:not(.chapter-page),
+main.chapter-page {
+  width: min(64rem, calc(100vw - 2rem));
+  height: auto;
+  min-height: 0;
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow: visible;
+  writing-mode: horizontal-tb;
+
+  background: #fffdf8;
+  border: 1px solid #e7e1d6;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 18px rgba(41, 38, 31, 0.06);
+}
+
+@media (max-width: 600px) {
+  main:not(.chapter-page),
+  main.chapter-page {
+    width: calc(100vw - 1rem);
+    margin: 1rem auto;
+    padding: 1rem;
+  }
 }
 
 .reader-text.is-dark {
