@@ -156,4 +156,29 @@ collections:
         hint: "例: 2024年度〜現在"
       - label: ひとこと
         name: message
-        widget: text      
+        widget: text
+
+  - name: announcements
+    label: お知らせ
+    folder: content/news
+    create: true
+    filter:
+      field: entry_kind
+      value: announcement
+    slug: "{{slug}}"
+    fields:
+      - label: 種別
+        name: entry_kind
+        widget: hidden
+        default: announcement
+      - label: タイトル
+        name: title
+        widget: string
+      - label: 更新日時
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - label: 本文
+        name: body
+        widget: markdown

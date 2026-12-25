@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+  </header>
+
+  <main>
+    <h2>{{ .Title }}</h2>
+    {{ .Content }}
+
+    <ul>
+      {{ range .RegularPages.ByDate.Reverse }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+          {{ .Date.Format "2006年1月2日 15:04" }}
+        </time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{ else }}
+      <li>お知らせはまだありません。</li>
+      {{ end }}
+    </ul>
+  </main>
+</body>
+</html>
