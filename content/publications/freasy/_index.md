@@ -1,6 +1,6 @@
 ---
-title: "freasy"
-publication_key: "freasy"
+title: "Freasy"
+publication_key: "Freasy"
 ---
 
-不定期発行の冊子「freasy」に掲載した作品をこちらにまとめています。
+不定期発行の冊子「Freasy」に掲載した作品をこちらにまとめています。
