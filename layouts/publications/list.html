@@ -28,6 +28,18 @@
       </ul>
     {{ end }}
 
+    <h3>バックナンバー</h3>
+    {{ with site.GetPage "/backnumbers" }}
+       {{ $matchingBacknumbers := where .RegularPages "Params.publication" $key }}
+       <ul>
+        {{ range $matchingBacknumbers.ByTitle }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ else }}
+        <li>この媒体のバックナンバーはありません。</li>
+        {{ end }}
+       </ul>
+    {{ end }}
+
     <p><a href="{{ "/" | relURL }}">トップページへ戻る</a></p>
   </main>
 </body>

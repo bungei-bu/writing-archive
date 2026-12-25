@@ -204,3 +204,55 @@ collections:
         widget: file
         required: false
         hint: "PDFファイルを選択してください。"
+
+  - name: backnumbers
+    label: バックナンバー
+    folder: content/backnumbers
+    create: true
+    filter:
+      field: entry_kind
+      value: backnumber
+    slug: "{{slug}}"
+    fields:
+     - label: 種別
+        name: entry_kind
+        widget: hidden
+        default: backnumber        
+     - label: タイトル
+        name: title
+        widget: string
+     - label: 部誌・媒体
+       name: publication
+       widget: select
+       options:
+         - ゆえ
+         - 青衿
+         - Freasy
+     - label: 編集日時
+       name: date
+       widget: datetime
+       default: "{{now}}"
+       format: "YYYY-MM-DDTHH:mm:ssZ"
+     - label: 発行者
+       name: issuer
+       widget: string
+     - label: タグ
+       name: tags
+       widget: list
+       label_singular: タグを追加
+       field:
+          label: タグ
+          name: tag
+          widget: string          
+     - label: 表紙画像
+       name: cover_image
+       widget: image
+       required: false
+     - label: PDFファイル
+       name: pdf_file
+       widget: file
+       required: false
+       hint: "PDFファイルを選択してください。"
+     - label: 紹介文
+       name: body
+       widget: markdown
