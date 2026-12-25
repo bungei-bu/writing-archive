@@ -5,7 +5,7 @@
 body {
   margin: 0;
   color: #446f86;
-  background: #f3f0e8;
+  background: #35668e;
   font-family: "Noto Serif JP", "Yu Mincho", serif;
 }
 
@@ -284,4 +284,10 @@ main:not(.chapter-page) {
   border: 0 !important;
   box-shadow: none !important;
   writing-mode: horizontal-tb !important;
+}
+
+.reader-text.is-dark {
+  color: #f3f0e8;
+  background: #2e2e2d;
+  border-color: #5a5752;
 }
