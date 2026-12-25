@@ -16,7 +16,8 @@
     {{ .Content }}
 
     <ul>
-      {{ range .RegularPages.ByDate.Reverse }}
+      {{ $backnumbers := where .RegularPages "Params.entry_kind" "backnumber" }}
+      {{ range $backnumbers.ByDate.Reverse }}
       <li>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         — {{ .Params.publication }}
