@@ -1,0 +1,8 @@
+---
+type: author
+title: フォルダー魔人
+url_slug: monster-of-file
+activity_period: 2026年～
+message: フォルダーから画像やPDFをアップロードするモンスター。
+profile_image: pxl_20261118_020124986.jpg
+---
