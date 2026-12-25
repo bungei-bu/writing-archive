@@ -275,3 +275,13 @@ main p {
   padding: .6rem;
   font: inherit;
 }
+
+main:not(.chapter-page) {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  writing-mode: horizontal-tb !important;
+}
