@@ -4,6 +4,7 @@ title: 連載作品テスト（作品タイトル）
 url_slug: rensai-test
 author: 連載作家（作家名）
 created_at: 2026-12-18
+publication: ゆえ
 tags:
   - 連載中
   - 壱号
