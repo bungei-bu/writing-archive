@@ -20,8 +20,13 @@ title: "東京都立大学文藝部公式ホームページ"
 
 ## 掲載作品
 
-- [作品一覧](works/index.html)
-- [作家一覧](authors/index.html)
+- [作品一覧から探す](works/index.html)
+- [作家一覧から探す](authors/index.html)
+- [ゆえ](yue/index.html)
+- [青衿](seikin/index.html)
+- [Freasy](freasy/index.html)
+- [読書会](reading-circle/index.html)
+- [文藝部からのお知らせ]
 
 
 ## 文藝部の公式メディア

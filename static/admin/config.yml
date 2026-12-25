@@ -20,6 +20,9 @@ collections:
     view_groups:
       - label: 作品タイトル
         field: work_title
+    view_groups:
+      - label: 部誌・媒体
+        field: publication
     fields:
       - label: 種別
         name: type
@@ -41,6 +44,15 @@ collections:
         widget: datetime
         default: "{{now}}"
         date_format: "YYYY-MM-DD"
+      - label: 部誌・媒体
+        name: publication
+        widget: select
+        options:
+          - ゆえ
+          - 青衿
+          - Freasy
+          - 読書会
+        hint: "作品が掲載される部誌・媒体を1つ選んでください。"
       - label: タグ
         name: tags
         widget: list
