@@ -18,10 +18,13 @@
     <input id="tag-search" type="search" placeholder="タグ名を入力">
 
     <ul>
-      {{ range .Data.Terms.Alphabetical }}
-       <li class="tag-item">
-        <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
-       </li>
+      {{ range site.Taxonomies.tags.Alphabetical }}
+        <li class="tag-item">
+         <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+         （{{ .Count }}作品）
+        </li>
+      {{ else }}
+        <li>タグはまだありません。</li>
       {{ end }}
     </ul>
   </main>
