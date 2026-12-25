@@ -18,9 +18,6 @@ collections:
     path: "{{slug}}/_index"
     slug_collision: reject
     view_groups:
-      - label: 作品タイトル
-        field: work_title
-    view_groups:
       - label: 部誌・媒体
         field: publication
     fields:
