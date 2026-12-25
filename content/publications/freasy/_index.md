@@ -3,4 +3,4 @@ title: "freasy"
 publication_key: "freasy"
 ---
 
-freasyに掲載した作品をこちらにまとめています。
+不定期発行の冊子「freasy」に掲載した作品をこちらにまとめています。
