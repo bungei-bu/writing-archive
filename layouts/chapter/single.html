@@ -28,17 +28,15 @@
       {{ $characterCount := .Content | plainify | strings.CountRunes }}
       <p class="character-count">{{ $characterCount }}文字</p>
       {{ if eq .Params.intro_type "new_series" }}
-       <p class="chapter-intro-label">新連載</p>
+        <p class="chapter-intro-label">新連載</p>
       {{ else if and (eq .Params.intro_type "synopsis") .Params.synopsis }}
-       <section class="chapter-synopsis">
-         <h2>【あらすじ】</h2>
-         <p>{{ .Params.synopsis | markdownify }}</p>
+        <section class="chapter-synopsis">
+          <h2>【あらすじ】</h2>
+          <div>{{ .Params.synopsis | markdownify }}</div>
         </section>
+      {{ else if and (eq .Params.intro_type "comment") .Params.comment }}
+        <div class="chapter-comment">{{ .Params.comment | markdownify }}</div>
       {{ end }}
-      {{ else if eq .Params.intro_type "comment" }}
-        {{ with .Params.comment }}
-          <p class="chapter-comment">{{ . | markdownify }}</p>
-        {{ end }}
     </header>
 
 <div class="reader-controls" role="group" aria-label="読書設定">
