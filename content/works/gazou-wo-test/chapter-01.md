@@ -1,11 +1,12 @@
 ---
 work_slug: gazou-wo-test
-work_title: 画像・PDFアップロード試験
+work_title: 『画像・PDFアップロード試験』
 type: chapter
 chapter_slug: chapter-01
 chapter_number: 1
-title: 第一話　よっしゃ
+date: 2026-12-26
+title: 第一話　画像を貼りつけてみた
 intro_type: new_series
-chapter_image: https://search.google.com/search-console/welcome?utm_source=wmx&utm_medium=deprecation-pane&utm_content=home#utm_source=ja-wmxmsg&utm_medium=wmxmsg&utm_campaign=bm&authuser=0
+chapter_image: 文藝部学祭ポスター②.png
 ---
-第一話でおわるんです。URLとはなんぞや。
+　画像を張ってみましたが、なんかサイトに表示されてなくないですか？原因は不明です。どうしてなの。
