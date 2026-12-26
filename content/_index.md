@@ -9,6 +9,8 @@ title: "東京都立大学文藝部公式ホームページ"
 
 ## 文藝部からのお知らせ
 
+{{< latest-announcement >}}
+
 {{< news-buttons >}}
 
 

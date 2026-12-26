@@ -1,0 +1,25 @@
+{{ $newsPage := site.GetPage "/news" }}
+
+{{ if $newsPage }}
+  {{ $announcements := where $newsPage.RegularPages "Params.entry_kind" "announcement" }}
+  {{ $latest := first 1 ($announcements.ByDate.Reverse) }}
+
+  {{ with index $latest 0 }}
+    {{ $text := .Content | plainify | htmlUnescape | strings.TrimSpace }}
+
+    <section class="latest-announcement">
+      <h2>お知らせ</h2>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+
+      <p>
+        {{ $text | truncate 20 "……" }}
+        <a href="{{ .RelPermalink }}">（続きを読む）</a>
+      </p>
+    </section>
+  {{ else }}
+    <section class="latest-announcement">
+      <h2>お知らせ</h2>
+      <p>お知らせはまだありません。</p>
+    </section>
+  {{ end }}
+{{ end }}
