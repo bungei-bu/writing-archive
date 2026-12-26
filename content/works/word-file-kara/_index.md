@@ -1,12 +1,11 @@
 ---
 type: work
-title: Wordファイルの機能引き継ぎ試験
+title: 『Wordファイルの機能引き継ぎ試験』
 url_slug: word-file-kara
-author: Wordからコピペ
+author: コピペ星人
 created_at: 2026-12-22
-publication: 青衿
+publication: ゆえ
 tags:
-  - 短編
-  - 一話完結
+  - 試験
 ---
-紹介文！
+Wordファイルの文書をコピペしたときに、サイトでどのように表示されるのかを検証する連載作品です。
