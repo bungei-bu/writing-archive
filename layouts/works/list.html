@@ -66,9 +66,16 @@
 
   <ul>
     {{ range .Sections.ByTitle }}
-    <li class="work-item"{{ with .Params.tags }} data-tags="{{ delimit . "||" }}"{{ end }}>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </li>
+    {{ $work := . }}
+    <li class="work-item"{{ with $work.Params.tags }} data-tags="{{ delimit . "||" }}"{{ end }}>
+      <a href="{{ $work.RelPermalink }}">{{ $work.Title }}</a>
+
+       {{ with site.GetPage (printf "/authors/%s" $work.Params.author) }}
+         <span class="work-author">
+           作者：<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+         </span>
+       {{ end }}
+     </li>
     {{ end }}
   </ul>
 </main>

@@ -20,8 +20,15 @@
     </nav>
 
     <header class="chapter-heading">
-      {{ with .Parent.Params.author }}
-      <p class="chapter-author">作者：{{ . }}</p>
+      {{ $authorSlug := .Parent.Params.author }}
+      {{ with site.GetPage (printf "/authors/%s" $authorSlug) }}
+        <p class="chapter-author">
+          作者：<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </p>
+      {{ else }}
+        {{ with $authorSlug }}
+          <p class="chapter-author">作者プロフィールが見つかりません（{{ . }}）</p>
+        {{ end }}
       {{ end }}
       <p class="chapter-number">第{{ .Params.chapter_number }}話</p>
       <h1>{{ .Title }}</h1>
@@ -81,7 +88,7 @@
     min="0"
     max="1000"
     value="0"
-    aria-label="本文の位置"
+    aria-label=""
   >
 </div>
   </section>

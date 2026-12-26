@@ -129,13 +129,12 @@
   const reader = document.querySelector(".reader-text");
   const progress = document.querySelector("#reader-progress");
   const seek = document.querySelector("#reader-seek");
+  const toggle = document.querySelector("#reader-progress-toggle");
 
-  if (!reader || !progress || !seek) return;
+  if (!reader || !progress || !seek || !toggle) return;
 
-  // 縦書き本文の最初の位置を基準にする
   const startPosition = reader.scrollLeft;
 
-  // 最初の位置から本文の続きへ動く方向を調べる
   reader.scrollLeft = startPosition + 1;
   const movedForward = Math.abs(reader.scrollLeft - startPosition);
 
@@ -145,6 +144,7 @@
   reader.scrollLeft = startPosition;
 
   const scrollDirection = movedForward >= movedBackward ? 1 : -1;
+  let showProgress = true;
 
   function updateSeek() {
     const maxScroll = reader.scrollWidth - reader.clientWidth;
@@ -158,21 +158,38 @@
     seek.value = String(Math.min(1000, Math.round((moved / maxScroll) * 1000)));
   }
 
-  function moveToSeekPosition() {
-    const maxScroll = reader.scrollWidth - reader.clientWidth;
-    const amount = maxScroll * (Number(seek.value) / 1000);
+ function updateVisibility() {
+  const fullscreenElement =
+    document.fullscreenElement ||
+    document.querySelector(".is-fullscreen");
 
-    reader.scrollLeft = startPosition + scrollDirection * amount;
-  }
+  const isFullscreen =
+    fullscreenElement &&
+    fullscreenElement.contains(progress) &&
+    fullscreenElement.contains(toggle);
+
+  progress.hidden = !isFullscreen || !showProgress;
+  toggle.hidden = !isFullscreen;
+  toggle.textContent = showProgress
+    ? "シークバーを隠す"
+    : "シークバーを表示";
+  toggle.setAttribute("aria-pressed", String(showProgress));
+
+  updateSeek();
+}
 
   reader.addEventListener("scroll", updateSeek, { passive: true });
-  seek.addEventListener("input", moveToSeekPosition);
 
-  function updateVisibility() {
-    const fullscreenElement = document.fullscreenElement;
-    progress.hidden = !fullscreenElement || !fullscreenElement.contains(progress);
-    updateSeek();
-  }
+  seek.addEventListener("input", () => {
+    const maxScroll = reader.scrollWidth - reader.clientWidth;
+    const amount = maxScroll * (Number(seek.value) / 1000);
+    reader.scrollLeft = startPosition + scrollDirection * amount;
+  });
+
+  toggle.addEventListener("click", () => {
+    showProgress = !showProgress;
+    updateVisibility();
+  });
 
   document.addEventListener("fullscreenchange", updateVisibility);
   window.addEventListener("resize", updateSeek);

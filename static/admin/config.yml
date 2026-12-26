@@ -181,11 +181,12 @@ collections:
         widget: hidden
         default: author
       - label: 作者名
-        name: title
-        widget: string
-      - label: URL用ID
-        name: url_slug
-        widget: string
+        name: author
+        widget: relation
+        collection: authors
+        search_fields: [title]
+        value_field: url_slug
+        display_fields: [title]
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
         hint: "例: hana-yamada。公開後は変更しないでください。"
       - label: 活動時期
