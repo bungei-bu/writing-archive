@@ -18,7 +18,7 @@ collections:
     path: "{{slug}}/_index"
     slug_collision: reject
     view_groups:
-      - label: 
+      - label: 部誌・媒体
         field: publication
     fields:
       - label: 種別
@@ -77,8 +77,8 @@ collections:
     path: "{{work_slug}}/{{slug}}"
     slug_collision: reject
     view_groups:
-       - label: 
-         field: work_title    / * ここ * /
+       - label: 作品タイトル
+         field: work_title 
     fields:
       - label: 作品（保存先用）
         name: work_slug
@@ -226,7 +226,7 @@ collections:
       - label: タイトル
         name: title
         widget: string
-      - label: 
+      - label: 部誌・媒体
         name: publication
         widget: select
         options:
