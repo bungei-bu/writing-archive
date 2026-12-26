@@ -58,9 +58,11 @@ collections:
           label: タグ
           name: tag
           widget: string
+
       - label: 紹介文
         name: body
         widget: markdown
+        required: false
       - label: 表紙画像
         name: cover_image
         widget: image
@@ -110,6 +112,7 @@ collections:
         widget: number
         value_type: int
         min: 1
+        required: false
       - label: 追加日
         name: date
         widget: datetime
@@ -126,19 +129,30 @@ collections:
             value: new_series
           - label: あらすじ
             value: synopsis
-        default: synopsis
+          - label: コメント
+            value: comment
+
       - label: あらすじ
         name: synopsis
         widget: text
         required: false
         hint: "「表示区分」であらすじを選んだ場合に記入します。"
+
+      - label: コメント
+        name: comment
+        widget: text
+        required: false
+        hint: "表示区分で「コメント」を選んだ場合に記入します。"
+
       - label: 挿絵
         name: chapter_image
         widget: image
         required: false
+
       - label: 本文
         name: body
         widget: markdown
+        required: false
       
 
   - name: authors
@@ -168,9 +182,11 @@ collections:
         name: activity_period
         widget: string
         hint: "例: 2024年度〜現在"
+        required: false
       - label: ひとこと
         name: message
         widget: text
+        required: false
       - label: プロフィール画像
         name: profile_image
         widget: image
@@ -261,3 +277,4 @@ collections:
       - label: 紹介文
         name: body
         widget: markdown
+        required: false

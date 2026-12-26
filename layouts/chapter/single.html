@@ -35,6 +35,10 @@
          <p>{{ .Params.synopsis | markdownify }}</p>
         </section>
       {{ end }}
+      {{ else if eq .Params.intro_type "comment" }}
+        {{ with .Params.comment }}
+          <p class="chapter-comment">{{ . | markdownify }}</p>
+        {{ end }}
     </header>
 
 <div class="reader-controls" role="group" aria-label="読書設定">
