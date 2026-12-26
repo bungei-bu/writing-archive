@@ -28,8 +28,22 @@
     <p><a href="{{ "works/" | relURL }}">作品一覧へ戻る</a></p>
     <h2>{{ .Title }}</h2>
 
-    {{ with .Params.author }}
-      <p>作者：{{ . }}</p>
+    <h2>{{ .Title }}</h2>
+
+    {{ $authorName := .Params.author }}
+    {{ $authorsPage := site.GetPage "/authors" }}
+    {{ $authorPages := slice }}
+
+    {{ with $authorsPage }}
+      {{ $authorPages = where .Sections "Title" $authorName }}
+    {{ end }}
+
+    {{ with index $authorPages 0 }}
+      <p class="work-author">
+        作者：<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </p>
+    {{ else }}
+      <p class="work-author">作者：{{ $authorName }}</p>
     {{ end }}
 
     {{ .Content }}

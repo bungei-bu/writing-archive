@@ -124,3 +124,58 @@
   setTheme(savedTheme || "light");
   syncFullscreenButton();
 })();
+
+(() => {
+  const reader = document.querySelector(".reader-text");
+  const progress = document.querySelector("#reader-progress");
+  const seek = document.querySelector("#reader-seek");
+
+  if (!reader || !progress || !seek) return;
+
+  // 縦書き本文の最初の位置を基準にする
+  const startPosition = reader.scrollLeft;
+
+  // 最初の位置から本文の続きへ動く方向を調べる
+  reader.scrollLeft = startPosition + 1;
+  const movedForward = Math.abs(reader.scrollLeft - startPosition);
+
+  reader.scrollLeft = startPosition - 1;
+  const movedBackward = Math.abs(reader.scrollLeft - startPosition);
+
+  reader.scrollLeft = startPosition;
+
+  const scrollDirection = movedForward >= movedBackward ? 1 : -1;
+
+  function updateSeek() {
+    const maxScroll = reader.scrollWidth - reader.clientWidth;
+
+    if (maxScroll <= 0) {
+      seek.value = "0";
+      return;
+    }
+
+    const moved = Math.abs(reader.scrollLeft - startPosition);
+    seek.value = String(Math.min(1000, Math.round((moved / maxScroll) * 1000)));
+  }
+
+  function moveToSeekPosition() {
+    const maxScroll = reader.scrollWidth - reader.clientWidth;
+    const amount = maxScroll * (Number(seek.value) / 1000);
+
+    reader.scrollLeft = startPosition + scrollDirection * amount;
+  }
+
+  reader.addEventListener("scroll", updateSeek, { passive: true });
+  seek.addEventListener("input", moveToSeekPosition);
+
+  function updateVisibility() {
+    const fullscreenElement = document.fullscreenElement;
+    progress.hidden = !fullscreenElement || !fullscreenElement.contains(progress);
+    updateSeek();
+  }
+
+  document.addEventListener("fullscreenchange", updateVisibility);
+  window.addEventListener("resize", updateSeek);
+
+  updateVisibility();
+})();
