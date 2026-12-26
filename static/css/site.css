@@ -340,3 +340,9 @@ main.chapter-page {
   border-radius: .35rem;
   text-decoration: none;
 }
+
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

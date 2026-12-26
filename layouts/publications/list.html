@@ -16,31 +16,32 @@
 
     {{ .Content }}
 
-    {{ $key := .Params.publication_key }}
-    {{ with site.GetPage "/works" }}
-      {{ $matchingWorks := where .Sections "Params.publication" $key }}
-      <ul>
-        {{ range $matchingWorks.ByTitle }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ else }}
-        <li>この部誌・媒体の作品はまだありません。</li>
-        {{ end }}
-      </ul>
-    {{ end }}
+{{ $key := .Params.publication_key }}
 
-    <h3>バックナンバー</h3>
-    {{ with site.GetPage "/backnumbers" }}
-       {{ $matchingBacknumbers := where .RegularPages "Params.publication" $key }}
-       <ul>
-        {{ range $matchingBacknumbers.ByTitle }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ else }}
-        <li>この媒体のバックナンバーはありません。</li>
-        {{ end }}
-       </ul>
+<h3>作品</h3>
+{{ with site.GetPage "/works" }}
+  {{ $matchingWorks := where .Sections "Params.publication" $key }}
+  <ul>
+    {{ range $matchingWorks.ByTitle }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ else }}
+    <li>この媒体の作品はまだありません。</li>
     {{ end }}
+  </ul>
+{{ end }}
 
-    <p><a href="{{ "/" | relURL }}">トップページへ戻る</a></p>
-  </main>
-</body>
-</html>
+<h3>バックナンバー</h3>
+{{ with site.GetPage "/backnumbers" }}
+  {{ $backnumbers := where .RegularPages "Params.entry_kind" "backnumber" }}
+  {{ $matchingBacknumbers := where $backnumbers "Params.publication" $key }}
+  <ul>
+    {{ range $matchingBacknumbers.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      — {{ .Date.Format "2006年1月2日 15:04" }}
+    </li>
+    {{ else }}
+    <li>この媒体のバックナンバーはまだありません。</li>
+    {{ end }}
+  </ul>
+{{ end }}
