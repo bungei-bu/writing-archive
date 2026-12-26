@@ -49,7 +49,8 @@ collections:
           - 青衿
           - Freasy
           - 読書会
-             - label: ゆえでの連載状況
+        hint: "作品が掲載される部誌・媒体を1つ選んでください。"
+      - label: ゆえでの連載状況
         name: serial_status
         widget: select
         required: false
@@ -58,7 +59,7 @@ collections:
           - 完結済
           - 休載中
         hint: "部誌・媒体で「ゆえ」を選んだ作品に設定してください。"
-        hint: "作品が掲載される部誌・媒体を1つ選んでください。"
+      
       - label: タグ
         name: tags
         widget: list
