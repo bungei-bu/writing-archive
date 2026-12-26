@@ -1,9 +1,12 @@
 ---
 work_slug: maborosi-kotoba
+work_title: まぼろし言葉辞典
 type: chapter
 chapter_slug: season-01
 chapter_number: 1
-title: 6月読書会にて第一版
+date: 2026-07-08
+title: 7月8日読書会　『まぼろし言葉辞典　第一版』
+intro_type: new_series
 ---
 【自由ハム】じゆうはむ ある一つの養豚・養鶏場から、一定の期間（一年とする国が多い）で最も多く逃走した個体を塩漬けにし、熟成や燻製などの加工を施した食品。 例：２５年の―はオークションにて、三千万で売られたらしい。注意：国によりどの個体を自由ハムとするかの基準は異なる。
 
