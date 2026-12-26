@@ -12,6 +12,38 @@
     <h2>{{ .Title }}</h2>
     {{ .Content }}
 
+    {{ $cutoff := now.AddDate 0 0 -90 }}
+{{ $recentWorks := slice }}
+
+{{ range .Sections.ByTitle }}
+  {{ $work := . }}
+
+  {{ with $work.RegularPages.ByDate.Reverse }}
+    {{ $latestChapter := index . 0 }}
+
+    {{ if and
+      (ge $latestChapter.Date $cutoff)
+      (le $latestChapter.Date now)
+    }}
+      {{ $recentWorks = $recentWorks | append $work }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if gt (len $recentWorks) 0 }}
+  <section class="recently-updated">
+    <h3>最近更新された作品</h3>
+    <ul>
+      {{ range $recentWorks }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="update-badge">更新！</span>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}
+
   <div class="works-search">
     <label for="work-search">作品名を検索</label>
     <input

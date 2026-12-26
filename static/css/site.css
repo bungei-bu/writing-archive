@@ -346,3 +346,11 @@ main img {
   max-width: 100%;
   height: auto;
 }
+
+.update-badge {
+  display: inline-block;
+  margin-left: 0.4em;
+  color: rgb(117, 37, 37);
+  font-size: 0.85em;
+  font-weight: bold;
+}

@@ -110,6 +110,11 @@ collections:
         widget: number
         value_type: int
         min: 1
+      - label: 追加日
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        date_format: "YYYY-MM-DD"
       - label: 話のタイトル
         name: title
         widget: string

@@ -8,7 +8,7 @@
     {{ $text := .Content | plainify | htmlUnescape | strings.TrimSpace }}
 
     <section class="latest-announcement">
-      <h2>お知らせ</h2>
+      <h2>最新のお知らせ</h2>
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
 
       <p>
@@ -18,7 +18,7 @@
     </section>
   {{ else }}
     <section class="latest-announcement">
-      <h2>お知らせ</h2>
+      <h2>最新のお知らせ</h2>
       <p>お知らせはまだありません。</p>
     </section>
   {{ end }}
