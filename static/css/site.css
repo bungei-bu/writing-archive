@@ -389,3 +389,9 @@ main img {
   overflow: auto;
   background: #f3f0e8;
 }
+
+.serial-status {
+  display: inline-block;
+  margin-left: .5em;
+  font-size: .9em;
+}

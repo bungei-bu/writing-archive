@@ -23,9 +23,14 @@
   {{ $matchingWorks := where .Sections "Params.publication" $key }}
   <ul>
     {{ range $matchingWorks.ByTitle }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-    {{ else }}
-    <li>この媒体の作品はまだありません。</li>
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ if eq .Params.publication "ゆえ" }}
+        {{ with .Params.serial_status }}
+          <span class="serial-status">{{ . }}</span>
+        {{ end }}
+      {{ end }}
+    </li>
     {{ end }}
   </ul>
 {{ end }}
