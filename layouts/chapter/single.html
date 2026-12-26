@@ -49,13 +49,7 @@
 <div class="reader-controls" role="group" aria-label="読書設定">
   <section class="reader-shell" id="reader-shell">
    <div class="reader-controls" role="group" aria-label="読書設定">
-    <button
-      type="button"
-      id="reader-progress-toggle"
-      aria-pressed="true"
-    >
-      シークバーを隠す
-    </button>
+    
      <label for="font-size-input">文字サイズ</label>
      <input
       type="number"
@@ -80,19 +74,7 @@
    <article class="reader-text">
     {{ .Content }}
    </article>
-<div class="reader-progress" id="reader-progress" hidden>
-  <label for="reader-seek">本文の位置</label>
-  <input
-    id="reader-seek"
-    type="range"
-    min="0"
-    max="1000"
-    value="0"
-    aria-label=""
-  >
-</div>
-  </section>
-</div>
+
 
     {{ $chapters := .Parent.RegularPages.ByParam "chapter_number" }}
     <nav class="chapter-navigation" aria-label="各話の移動">
