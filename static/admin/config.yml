@@ -8,7 +8,7 @@ public_folder: "/writing-archive/images/uploads"
 
 collections:
   - name: works
-    label: 作品
+    label: 🟦作品
     folder: content/works
     create: true
     filter:
@@ -18,7 +18,7 @@ collections:
     path: "{{slug}}/_index"
     slug_collision: reject
     view_groups:
-      - label: 部誌・媒体
+      - label: 
         field: publication
     fields:
       - label: 種別
@@ -67,7 +67,7 @@ collections:
         required: false
 
   - name: chapters
-    label: 各話
+    label: 🟨各話
     folder: content/works
     create: true
     filter:
@@ -77,8 +77,8 @@ collections:
     path: "{{work_slug}}/{{slug}}"
     slug_collision: reject
     view_groups:
-       - label: 作品タイトル
-         field: work_title
+       - label: 
+         field: work_title    / * ここ * /
     fields:
       - label: 作品（保存先用）
         name: work_slug
@@ -142,7 +142,7 @@ collections:
       
 
   - name: authors
-    label: 作者
+    label: 🟩作家
     folder: content/authors
     create: true
     filter:
@@ -177,7 +177,7 @@ collections:
         required: false
 
   - name: announcements
-    label: お知らせ
+    label: 🟥お知らせ
     folder: content/news
     create: true
     filter:
@@ -211,7 +211,7 @@ collections:
         hint: "PDFファイルを選択してください。"
 
   - name: backnumbers
-    label: バックナンバー
+    label: 🟪バックナンバー
     folder: content/backnumbers
     create: true
     filter:
@@ -226,7 +226,7 @@ collections:
       - label: タイトル
         name: title
         widget: string
-      - label: 部誌・媒体
+      - label: 
         name: publication
         widget: select
         options:
