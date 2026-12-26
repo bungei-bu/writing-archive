@@ -12,12 +12,20 @@
   </header>
 
   <main class="taxonomy-page">
-    <h2>タグ「{{ .Title }}」の作品</h2>
-    <ul>
-      {{ range .Pages.ByTitle }}
-      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+   <h2>「{{ .Title }}」の作品・バックナンバー</h2>
+
+   <ul>
+     {{ range .Pages.ByTitle }}
+     <li>
+       {{ if eq .Params.entry_kind "backnumber" }}
+         <span>バックナンバー：</span>
+       {{ else if eq .Type "work" }}
+         <span>作品：</span>
+       {{ end }}
+       <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      </li>
       {{ else }}
-      <li>このタグの作品はありません。</li>
+      <li>このタグが付いた作品・バックナンバーはありません。</li>
       {{ end }}
     </ul>
     <p><a href="{{ "works/" | relURL }}">作品一覧へ戻る</a></p>
