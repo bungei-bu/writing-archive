@@ -5,6 +5,7 @@ url_slug: word-file-kara
 author: コピペ星人
 created_at: 2026-12-22
 publication: ゆえ
+serial_status: 連載中
 tags:
   - 試験
 ---
