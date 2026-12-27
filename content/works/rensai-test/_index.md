@@ -5,6 +5,7 @@ url_slug: rensai-test
 author: テスト作家（作家名）
 created_at: 2026-12-18
 publication: ゆえ
+serial_status: 完結済
 tags:
   - 連載中
   - ゆえ0号
