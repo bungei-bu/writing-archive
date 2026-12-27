@@ -22,15 +22,15 @@ collections:
         name: type
         widget: hidden
         default: author
-           - label: 作者名
-       name: title
-       widget: string
+      - label: 作者名
+        name: title
+        widget: string
 
-     - label: URL用ID
-       name: url_slug
-       widget: string
-       pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
-       hint: "例: hanako-yamada"公開後は変更しないでください。"
+      - label: URL用ID
+        name: url_slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
+        hint: "例: hanako-yamada。公開後は変更しないでください。"
       - label: 活動時期
         name: activity_period
         widget: string
@@ -66,6 +66,7 @@ collections:
       - label: 作品名
         name: title
         widget: string
+        hint: "執筆作品の場合、タイトルを『』で囲ってください。"
       - label: 作品URL用ID
         name: url_slug
         widget: string
@@ -105,6 +106,7 @@ collections:
       - label: タグ
         name: tags
         widget: list
+        hint: "＃で表示されるタグを入力してください。(任意)"
         label_singular: タグを追加
         field:
           label: タグ
@@ -115,6 +117,7 @@ collections:
         name: body
         widget: markdown
         required: false
+        hint: "作品の紹介文・推薦文などを記入してください。（任意）"
       - label: 表紙画像
         name: cover_image
         widget: image
@@ -158,13 +161,14 @@ collections:
         name: chapter_slug
         widget: string
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '半角英小文字・数字をハイフンで区切ってください']
-        hint: "例: chapter-01。公開後は変更しないでください。"
+        hint: "例: 「01」。公開後は変更しないでください。"
       - label: 話数
         name: chapter_number
         widget: number
         value_type: int
         min: 1
         required: false
+        hint: "連載作品でない場合は未記入でも構いません。(任意)"
       - label: 追加日
         name: date
         widget: datetime
@@ -173,9 +177,12 @@ collections:
       - label: 話のタイトル
         name: title
         widget: string
+        hint: "例：「第一話 はじまり」"
       - label: 表示区分
         name: intro_type
         widget: select
+        required: false
+        hint: "連載作品の場合、第一話なら「新連載」、第二話以降は「あらすじ」を選んでください。その他の作品の場合は、「コメント」または未記入でも構いません。"
         options:
           - label: 新連載
             value: new_series
@@ -257,6 +264,7 @@ collections:
       - label: タイトル
         name: title
         widget: string
+        hint: "例：「ゆえ 0号（XXXX年春）」「青衿 夏号（XXXX年）」"
       - label: 部誌・媒体
         name: publication
         widget: select
@@ -293,3 +301,4 @@ collections:
         name: body
         widget: markdown
         required: false
+        hint: "バックナンバーの紹介文・推薦文などを記入してください。（任意）"
