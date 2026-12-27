@@ -44,6 +44,12 @@
       {{ else if and (eq .Params.intro_type "comment") .Params.comment }}
         <div class="chapter-comment">{{ .Params.comment | markdownify }}</div>
       {{ end }}
+
+      {{ with .Params.chapter_image }}
+         <figure class="content-image">
+          <img src="{{ . }}" alt="{{ $.Title }}の画像" loading="lazy">
+         </figure>
+      {{ end }}
     </header>
 
 <div class="reader-controls" role="group" aria-label="読書設定">
