@@ -34,7 +34,7 @@ collections:
       - label: 活動時期
         name: activity_period
         widget: string
-        hint: "例: 2024年度〜現在"
+        hint: "例: 2026年〜"
         required: false
       - label: ひとこと
         name: message
