@@ -10,4 +10,3 @@ intro_type: synopsis
 synopsis: 一年ぶりの短詩会。「秋」をテーマにした短歌たちです。
 chapter_image: 短詩会.jpg
 ---
-あ
