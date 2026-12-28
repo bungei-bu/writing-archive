@@ -7,6 +7,11 @@ title: "東京都立大学文藝部ホームページ"
 {{< publication-buttons >}}
 
 
+## おすすめの作品
+
+{{< random-first-chapter >}}
+
+
 ## 文藝部からのお知らせ
 
 {{< latest-announcement >}}

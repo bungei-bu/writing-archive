@@ -1,0 +1,24 @@
+{{ $chapters := where site.RegularPages "Params.type" "chapter" }}
+
+{{ if gt (len $chapters) 0 }}
+  {{ range first 1 (collections.Shuffle $chapters) }}
+    {{ $text := .Content | plainify | htmlUnescape | strings.TrimSpace }}
+
+    <section class="random-chapter">
+      <h2>（ランダムで表示しています）</h2>
+      <p class="random-chapter-work">{{ .Parent.Title }}</p>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+
+      <p>
+        {{ if gt (strings.RuneCount $text) 20 }}
+          {{ strings.Substr $text 0 20 }}……
+        {{ else }}
+          {{ $text }}
+        {{ end }}
+        <a href="{{ .RelPermalink }}">（続きを読む）</a>
+      </p>
+    </section>
+  {{ end }}
+{{ else }}
+  <p>各話はまだ登録されていません。</p>
+{{ end }}
