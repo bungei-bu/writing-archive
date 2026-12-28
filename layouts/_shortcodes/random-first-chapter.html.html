@@ -1,24 +1,39 @@
 {{ $chapters := where site.RegularPages "Params.type" "chapter" }}
 
 {{ if gt (len $chapters) 0 }}
-  {{ range first 1 (collections.Shuffle $chapters) }}
-    {{ $text := .Content | plainify | htmlUnescape | strings.TrimSpace }}
+  <section class="random-chapter" id="random-chapter">
+    <h2>（ランダムに表示しています）</h2>
+    <p class="random-chapter-work" id="random-chapter-work"></p>
+    <h3><a id="random-chapter-title"></a></h3>
+    <p>
+      <span id="random-chapter-excerpt"></span>
+      <a id="random-chapter-more">（続きを読む）</a>
+    </p>
+  </section>
 
-    <section class="random-chapter">
-      <h2>（ランダムで表示しています）</h2>
-      <p class="random-chapter-work">{{ .Parent.Title }}</p>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <div id="random-chapter-candidates" hidden>
+    {{ range $chapters }}
+      {{ $text := .Content | plainify | htmlUnescape | strings.TrimSpace }}
+      {{ $excerpt := $text }}
 
-      <p>
-        {{ if gt (strings.RuneCount $text) 20 }}
-          {{ strings.Substr $text 0 20 }}……
-        {{ else }}
-          {{ $text }}
-        {{ end }}
-        <a href="{{ .RelPermalink }}">（続きを読む）</a>
-      </p>
-    </section>
-  {{ end }}
+      {{ if gt (strings.RuneCount $text) 20 }}
+        {{ $excerpt = printf "%s……" (strings.Substr $text 0 20) }}
+      {{ end }}
+
+      <a
+        class="random-chapter-candidate"
+        href="{{ .RelPermalink }}"
+        data-title="{{ .Title }}"
+        data-work="{{ .Parent.Title }}"
+        data-excerpt="{{ $excerpt }}"
+      ></a>
+    {{ end }}
+  </div>
+
+  <script src="{{ "js/random-chapter.js" | relURL }}?v=1" defer></script>
 {{ else }}
-  <p>各話はまだ登録されていません。</p>
+  <section class="random-chapter">
+    <h2>（ランダムに表示しています）</h2>
+    <p>各話はまだ登録されていません。</p>
+  </section>
 {{ end }}
