@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon (1).ico" | relURL }}">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }} | {{ .Site.Title }}</title>
@@ -83,7 +84,12 @@
   {{ end }}
 </ol>
 {{ end }}
+
+{{ with .Params.cover_image }}
+  <figure class="content-image">
+    <img src="{{ . }}" alt="（画像のアップロードに失敗しました）" loading="lazy">
+  </figure>
+{{ end }}
   </main>
 </body>
-<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 </html>
