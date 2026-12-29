@@ -377,6 +377,14 @@ main img {
   margin: 0 auto;
 }
 
-home-caution-text {
-  color: #b32b2b;
+.home-caution-text {
+  display: block;
+  margin: 1rem auto;
+  padding: .75rem 1rem;
+  color: #a21f1f;
+  background: #fffdf8;
+  border: 1px solid #c9c2b6;
+  border-radius: .25rem;
+  font-size: .9rem;
+  text-align: center;
 }
