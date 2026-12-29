@@ -2,12 +2,11 @@
 title: "東京都立大学文藝部ホームページ"
 ---
 
+<span class="home-caution-text">※現在、サイトは試運転中です。掲載されている情報はすべて仮のものですので、ご了承ください。</span>
+
 ## 作品を見る
 
 {{< publication-buttons >}}
-
-
-## おすすめの作品
 
 {{< random-first-chapter >}}
 

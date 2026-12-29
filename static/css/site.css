@@ -376,3 +376,10 @@ main img {
   height: auto;
   margin: 0 auto;
 }
+
+home-caution-text {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #b32b2b;
+}
