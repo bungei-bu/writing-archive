@@ -1,6 +1,6 @@
 ---
 type: work
-title: 『画像・PDFアップロード試験』
+title: 『画像・PDFアップロード試験』（仮作品）
 url_slug: gazou-wo-test
 author: フォルダー魔人
 created_at: 2026-12-25

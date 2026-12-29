@@ -1,8 +1,8 @@
 ---
 type: work
-title: 『Wordファイルの機能引き継ぎ試験』
+title: 『Wordファイルの機能引き継ぎ試験』（仮作品）
 url_slug: word-file-kara
-author: コピペ星人
+author: コピペ星人（仮作家）
 created_at: 2026-12-22
 publication: ゆえ
 serial_status: 連載中

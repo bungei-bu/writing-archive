@@ -1,11 +1,11 @@
 ---
 work_slug: word-file-kara
-work_title: 『Wordファイルの機能引き継ぎ試験』
+work_title: 『Wordファイルの機能引き継ぎ試験』（仮作品）
 type: chapter
 chapter_slug: chapter-01
 chapter_number: 1
 date: 2026-12-26
-title: 第一話　コピペしてみた
+title: 第一話　コピペしてみた（仮作品）
 intro_type: new_series
 ---
 『Wordファイルの機能引き継ぎ試験』

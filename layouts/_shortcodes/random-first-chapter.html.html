@@ -2,7 +2,7 @@
 
 {{ if gt (len $chapters) 0 }}
   <section class="random-chapter" id="random-chapter">
-    <h2>（ランダムに表示しています）</h2>
+    <h2> おすすめの作品（ランダムに表示しています）</h2>
     <p class="random-chapter-work" id="random-chapter-work"></p>
     <h3><a id="random-chapter-title"></a></h3>
     <p>
@@ -33,7 +33,7 @@
   <script src="{{ "js/random-chapter.js" | relURL }}?v=1" defer></script>
 {{ else }}
   <section class="random-chapter">
-    <h2>（ランダムに表示しています）</h2>
+    <h2> おすすめの作品（ランダムに表示しています）</h2>
     <p>各話はまだ登録されていません。</p>
   </section>
 {{ end }}

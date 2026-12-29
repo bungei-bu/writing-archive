@@ -1,6 +1,6 @@
 ---
 work_slug: gazou-wo-test
-work_title: 『画像・PDFアップロード試験』
+work_title: 『画像・PDFアップロード試験』（仮作品）
 type: chapter
 chapter_slug: chapter-01
 chapter_number: 1
